@@ -40,6 +40,12 @@ function convertCurrency(amount, price, symbol){
     // Exibindo a cotação da moeda selecionada
     description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`
 
+    // Calcula o Total
+    let total = amount * price
+
+    // Exibe o resultado total
+    result.textContent = total
+
     // Aplica a classe que exibe o footer para mostrar o resultado.
     footer.classList.add("show-result")
   } catch (error) {
