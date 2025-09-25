@@ -29,7 +29,7 @@ form.onsubmit = (event) => {
       convertCurrency(amount.value, EUR, "€")
       break
     case "GBP":
-      convertCurrency(amount.value, EUR, "£")
+      convertCurrency(amount.value, GBP, "£")
       break
   }
 }
@@ -37,7 +37,8 @@ form.onsubmit = (event) => {
 // Função para converter a Moeda.
 function convertCurrency(amount, price, symbol){
   try {
-    description.textContent = `${symbol} 1 = ${price}`
+    // Exibindo a cotação da moeda selecionada
+    description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`
 
     // Aplica a classe que exibe o footer para mostrar o resultado.
     footer.classList.add("show-result")
@@ -48,4 +49,13 @@ function convertCurrency(amount, price, symbol){
     console.log(error)
     alert("Não foi possivél converter. Tente novamente mais tarde")
   }
+}
+
+// Formata a moeda em Real Brasileiro.
+function formatCurrencyBRL(value) {
+  // Converte para número para ultilizar o toLocateString para formatar no padrão BRL (R$ 00,00).
+  return Number(value).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  })
 }
